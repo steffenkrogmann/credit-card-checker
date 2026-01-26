@@ -25,9 +25,67 @@ const batch = [valid1, valid2, valid3, valid4, valid5, invalid1, invalid2, inval
 
 // Add your functions below:
 
+const validateCred = cardArray => {
+    let arr = [ ];
+    for (let i = cardArray.length - 1; i >= 0; i=i-2) {
+        arr.push(cardArray[i]);
+    }
+    for (let i = cardArray.length - 2; i >= 0; i=i-2) {
+        let doubled = cardArray[i] * 2;
+        if (doubled > 9) {
+            doubled -= 9;
+        }
+        arr.push(doubled);
+    }
+    let sum = arr.reduce((a, b) => a + b, 0);
+    if (sum % 10 === 0) {
+        return true;
+    } else {
+        return false;
+    }
+} 
 
+const findInvalidCards = cardsArray => {
+    let invalidCards = [];
+    for (let i = 0; i < cardsArray.length; i++) {
+        if (!validateCred(cardsArray[i])) {
+            invalidCards.push(cardsArray[i]);
+        }
+    }
+    return invalidCards;
+}
 
-
+const idInvalidCardCompanies = invalidCardsArray => {
+    let companies = []; 
+    for (let i = 0; i < invalidCardsArray.length; i++) {
+        switch (invalidCardsArray[i][0]) {
+            case 3:
+                if (!companies.includes('Amex (American Express)')) {
+                    companies.push('Amex (American Express)');
+                }
+                break;
+            case 4:
+                if (!companies.includes('Visa')) {
+                    companies.push('Visa');
+                }
+                break;
+            case 5:
+                if (!companies.includes('Mastercard')) {
+                    companies.push('Mastercard');
+                }
+                break;
+            case 6:
+                if (!companies.includes('Discover')) {
+                    companies.push('Discover');
+                }
+                break;
+            default:
+                console.log('Company not found');
+        }
+    }
+    return companies;
+}   
+console.log(idInvalidCardCompanies(findInvalidCards(batch)));
 
 
 
